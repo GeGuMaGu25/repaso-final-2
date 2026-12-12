@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.0.1] - 2026-12-12
+
+### Changed
+- Restored the base package to `com.latamairlines.wallet.platform.eb7742u0123456789`, the main class to `Eb7742u0123456789Application` and the Maven `artifactId` and `name` to `eb7742u0123456789`, as in the initial project.
+
 ## [1.0.0] - 2026-12-12
 
 ### Added
