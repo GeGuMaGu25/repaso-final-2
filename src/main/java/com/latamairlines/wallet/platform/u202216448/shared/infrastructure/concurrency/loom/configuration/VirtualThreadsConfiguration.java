@@ -12,6 +12,8 @@ import org.springframework.scheduling.annotation.EnableAsync;
  * <p>
  * Configures asynchronous task execution using OpenJDK Project Loom virtual threads.
  * </p>
+ *
+ * @author Gustavo Alonso Olivares Lao
  */
 @Configuration
 @EnableAsync

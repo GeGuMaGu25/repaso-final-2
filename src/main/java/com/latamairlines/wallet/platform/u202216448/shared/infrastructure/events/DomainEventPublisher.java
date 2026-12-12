@@ -9,6 +9,8 @@ import org.springframework.stereotype.Component;
 /**
  * Shared infrastructure service responsible for publishing and clearing domain events
  * registered on {@link AbstractDomainAggregateRoot} instances.
+ *
+ * @author Gustavo Alonso Olivares Lao
  */
 @Component
 @NullMarked

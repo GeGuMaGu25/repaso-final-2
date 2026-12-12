@@ -21,6 +21,8 @@ import java.util.ResourceBundle;
  * Provides centralized exception handling for the entire application,
  * ensuring all unhandled exceptions are translated to consistent
  * RFC 9457 ProblemDetail HTTP responses.
+ *
+ * @author Gustavo Alonso Olivares Lao
  */
 @RestControllerAdvice
 @NullMarked

@@ -17,6 +17,8 @@ import java.util.List;
 
 /**
  * Configures the OpenAPI specification exposed by the platform.
+ *
+ * @author Gustavo Alonso Olivares Lao
  */
 @Configuration
 public class OpenApiConfiguration {

@@ -17,6 +17,8 @@ import java.util.ResourceBundle;
 
 /**
  * Assembler for transforming {@link ApplicationError} instances into RFC 9457 {@link ProblemDetail} responses.
+ *
+ * @author Gustavo Alonso Olivares Lao
  */
 @NullMarked
 public final class ProblemDetailFromApplicationErrorAssembler {

@@ -18,6 +18,8 @@ import java.util.Collection;
  * persistence entities.</p>
  *
  * @param <T> the concrete aggregate root type
+ *
+ * @author Gustavo Alonso Olivares Lao
  */
 @NullMarked
 public abstract class AbstractDomainAggregateRoot<T extends AbstractDomainAggregateRoot<T>>

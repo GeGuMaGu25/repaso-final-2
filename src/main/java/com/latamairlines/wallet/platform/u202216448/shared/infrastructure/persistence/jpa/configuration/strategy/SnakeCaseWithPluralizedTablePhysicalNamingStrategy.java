@@ -11,6 +11,8 @@ import static io.github.encryptorcode.pluralize.Pluralize.pluralize;
  * PhysicalNamingStrategy implementation that converts entity names to snake_case and table names to pluralized snake_case.
  *
  * @since 1.0.0
+ *
+ * @author Gustavo Alonso Olivares Lao
  */
 public class SnakeCaseWithPluralizedTablePhysicalNamingStrategy implements PhysicalNamingStrategy {
     @Override
