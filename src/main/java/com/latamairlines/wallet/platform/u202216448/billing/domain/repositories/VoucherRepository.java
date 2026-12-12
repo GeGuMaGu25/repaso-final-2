@@ -1,0 +1,23 @@
+package com.latamairlines.wallet.platform.u202216448.billing.domain.repositories;
+
+import com.latamairlines.wallet.platform.u202216448.billing.domain.model.aggregates.Voucher;
+
+import java.util.List;
+import java.util.Optional;
+
+/**
+ * Voucher repository port.
+ *
+ * @author Gustavo Alonso Olivares Lao
+ */
+public interface VoucherRepository {
+    Optional<Voucher> findById(Long id);
+
+    List<Voucher> findAll();
+
+    Voucher save(Voucher voucher);
+
+    boolean isEmpty();
+
+    boolean existsByActiveRedemptionId(Long activeRedemptionId);
+}

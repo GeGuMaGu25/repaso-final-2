@@ -8,19 +8,18 @@
         <version>4.2.0</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
-    <groupId>com.latamairlines.treasury.platform</groupId>
-    <artifactId>eb7742u0123456789</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
-    <name>eb7742u0123456789</name>
-    <description>To be assigned</description>
+    <groupId>com.latamairlines.wallet.platform</groupId>
+    <artifactId>eb7742u202216448</artifactId>
+    <version>1.0.0</version>
+    <name>eb7742u202216448</name>
+    <description>LATAM Corporate Wallet Platform is a RESTful API built on the foundations of Domain-Driven Design (DDD). Developed with Java 27, Spring Boot 4, and MySQL, the platform manages the issuance and redemption of corporate travel vouchers for LATAM Airlines.</description>
     <url/>
     <licenses>
         <license/>
     </licenses>
     <developers>
         <developer>
-            <name>John Doe</name>
-            <email>john.doe@example.com</email>
+            <name>Gustavo Alonso Olivares Lao</name>
         </developer>
     </developers>
     <scm>
@@ -62,6 +61,11 @@
             <groupId>com.mysql</groupId>
             <artifactId>mysql-connector-j</artifactId>
             <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
         </dependency>
         <dependency>
             <groupId>io.github.encryptorcode</groupId>
@@ -124,8 +128,30 @@
     <build>
         <plugins>
             <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <proc>full</proc>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>${lombok.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
+            <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <excludes>
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
+                </configuration>
             </plugin>
         </plugins>
     </build>
