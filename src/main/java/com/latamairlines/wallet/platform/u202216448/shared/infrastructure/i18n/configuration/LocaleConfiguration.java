@@ -10,6 +10,8 @@ import java.util.Locale;
 
 /**
  * Configures locale resolution for REST requests.
+ *
+ * @author Gustavo Alonso Olivares Lao
  */
 @Configuration
 public class LocaleConfiguration {

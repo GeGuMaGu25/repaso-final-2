@@ -9,6 +9,8 @@ import org.jspecify.annotations.NullMarked;
  * @param code     A machine-readable error code (e.g., "PROFILE_ALREADY_EXISTS", "STUDENT_NOT_FOUND")
  * @param message  A human-readable error message
  * @param details  Optional additional context about the error
+ *
+ * @author Gustavo Alonso Olivares Lao
  */
 @NullMarked
 public record ApplicationError(

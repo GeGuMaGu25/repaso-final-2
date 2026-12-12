@@ -16,6 +16,8 @@ import java.util.Date;
  *
  * <p>All bounded-context JPA persistence entities should extend this class
  * instead of placing {@code @Id} and auditing fields directly.</p>
+ *
+ * @author Gustavo Alonso Olivares Lao
  */
 @MappedSuperclass
 @EntityListeners(AuditingEntityListener.class)

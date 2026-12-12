@@ -10,6 +10,8 @@ import java.util.function.Function;
 
 /**
  * Assembler that translates application Result values into HTTP responses.
+ *
+ * @author Gustavo Alonso Olivares Lao
  */
 @NullMarked
 public final class ResponseEntityAssembler {

@@ -11,6 +11,8 @@ import java.util.function.Function;
  *
  * @param <T> The type of the successful result value
  * @param <E> The type of the error/failure information
+ *
+ * @author Gustavo Alonso Olivares Lao
  */
 @NullMarked
 public sealed interface Result<T, E> {

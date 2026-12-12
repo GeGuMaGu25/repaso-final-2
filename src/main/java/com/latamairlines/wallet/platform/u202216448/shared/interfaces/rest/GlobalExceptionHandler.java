@@ -7,9 +7,11 @@ import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 import java.text.MessageFormat;
 import java.util.Map;
@@ -21,6 +23,8 @@ import java.util.ResourceBundle;
  * Provides centralized exception handling for the entire application,
  * ensuring all unhandled exceptions are translated to consistent
  * RFC 9457 ProblemDetail HTTP responses.
+ *
+ * @author Gustavo Alonso Olivares Lao
  */
 @RestControllerAdvice
 @NullMarked
@@ -76,6 +80,25 @@ public class GlobalExceptionHandler {
         var applicationError = ApplicationError.validationError(
                 resolveMessageOrDefault("validation.request.argument", "request-argument"),
                 ex.getMessage() != null ? ex.getMessage() : resolveMessageOrDefault("validation.request.failed", "Request validation failed")
+        );
+        return ProblemDetailFromApplicationErrorAssembler.toResponseFromApplicationError(applicationError);
+    }
+
+    /**
+     * Handles malformed requests such as unreadable JSON bodies, invalid number formats
+     * or path variables that cannot be converted to the expected type.
+     *
+     * @param ex the request parsing exception
+     * @return error response with BAD_REQUEST status
+     */
+    @ExceptionHandler({HttpMessageNotReadableException.class, MethodArgumentTypeMismatchException.class})
+    public ResponseEntity<ProblemDetail> handleMalformedRequest(Exception ex) {
+        var reason = ex instanceof MethodArgumentTypeMismatchException mismatch
+                ? "Invalid value for parameter '%s'".formatted(mismatch.getName())
+                : "Request body is missing or has an invalid format";
+        var applicationError = ApplicationError.validationError(
+                "request",
+                resolveMessageOrDefault("validation.request.malformed", "Malformed request: " + reason, reason)
         );
         return ProblemDetailFromApplicationErrorAssembler.toResponseFromApplicationError(applicationError);
     }
