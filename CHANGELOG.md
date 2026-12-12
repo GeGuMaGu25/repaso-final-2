@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [Unreleased]
+## [1.0.0] - 2026-12-12
 
 ### Added
 - **Project Setup**: Maven project with Spring Boot 4.2.0, Spring Data JPA, MySQL (`latam_wallet_os` schema), Lombok and SpringDoc OpenAPI, with JPA auditing, virtual threads and English and Spanish message bundles.
