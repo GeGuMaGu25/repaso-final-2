@@ -10,7 +10,7 @@
     </parent>
     <groupId>com.latamairlines.wallet.platform</groupId>
     <artifactId>eb7742u202216448</artifactId>
-    <version>0.1.0</version>
+    <version>1.0.0</version>
     <name>eb7742u202216448</name>
     <description>LATAM Corporate Wallet Platform is a RESTful API built on the foundations of Domain-Driven Design (DDD). Developed with Java 27, Spring Boot 4, and MySQL, the platform manages the issuance and redemption of corporate travel vouchers for LATAM Airlines.</description>
     <url/>
