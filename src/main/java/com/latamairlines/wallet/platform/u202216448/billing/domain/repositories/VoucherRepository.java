@@ -18,4 +18,6 @@ public interface VoucherRepository {
     Voucher save(Voucher voucher);
 
     boolean isEmpty();
+
+    boolean existsByActiveRedemptionId(Long activeRedemptionId);
 }

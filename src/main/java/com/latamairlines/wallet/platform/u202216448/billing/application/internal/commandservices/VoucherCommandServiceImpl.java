@@ -2,9 +2,12 @@ package com.latamairlines.wallet.platform.u202216448.billing.application.interna
 
 import com.latamairlines.wallet.platform.u202216448.billing.application.commandservices.VoucherCommandService;
 import com.latamairlines.wallet.platform.u202216448.billing.domain.model.aggregates.Voucher;
+import com.latamairlines.wallet.platform.u202216448.billing.domain.model.commands.ApplyRedemptionToVoucherCommand;
 import com.latamairlines.wallet.platform.u202216448.billing.domain.model.commands.SeedVouchersCommand;
 import com.latamairlines.wallet.platform.u202216448.billing.domain.model.valueobjects.VoucherCode;
 import com.latamairlines.wallet.platform.u202216448.billing.domain.repositories.VoucherRepository;
+import com.latamairlines.wallet.platform.u202216448.shared.application.result.ApplicationError;
+import com.latamairlines.wallet.platform.u202216448.shared.application.result.Result;
 import com.latamairlines.wallet.platform.u202216448.shared.domain.model.valueobjects.Money;
 import org.springframework.stereotype.Service;
 
@@ -33,5 +36,22 @@ public class VoucherCommandServiceImpl implements VoucherCommandService {
                 new Voucher(new VoucherCode("LTM-100003"), "09481722", new Money(new BigDecimal("0.00"), "PEN")),
                 new Voucher(new VoucherCode("LTM-100004"), "41029384", new Money(new BigDecimal("850.00"), "PEN"))
         ).forEach(voucherRepository::save);
+    }
+
+    @Override
+    public Result<Long, ApplicationError> handle(ApplyRedemptionToVoucherCommand command) {
+        if (voucherRepository.existsByActiveRedemptionId(command.redemptionId()))
+            return Result.success(command.voucherId());
+        var voucher = voucherRepository.findById(command.voucherId());
+        if (voucher.isEmpty())
+            return Result.failure(ApplicationError.notFound("Voucher", command.voucherId().toString()));
+        var voucherToUpdate = voucher.get();
+        try {
+            voucherToUpdate.applyRedemption(command.redemptionId(), command.redeemedAmount());
+        } catch (IllegalArgumentException e) {
+            return Result.failure(ApplicationError.businessRuleViolation("apply-redemption", e.getMessage()));
+        }
+        var updatedVoucher = voucherRepository.save(voucherToUpdate);
+        return Result.success(updatedVoucher.getId());
     }
 }

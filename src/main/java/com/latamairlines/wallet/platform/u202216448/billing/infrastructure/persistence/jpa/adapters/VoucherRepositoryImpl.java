@@ -58,4 +58,9 @@ public class VoucherRepositoryImpl implements VoucherRepository {
     public boolean isEmpty() {
         return voucherPersistenceRepository.count() == 0;
     }
+
+    @Override
+    public boolean existsByActiveRedemptionId(Long activeRedemptionId) {
+        return voucherPersistenceRepository.existsByActiveRedemptionId(activeRedemptionId);
+    }
 }

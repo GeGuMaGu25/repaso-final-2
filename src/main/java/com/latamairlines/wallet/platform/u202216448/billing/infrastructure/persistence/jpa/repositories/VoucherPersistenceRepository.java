@@ -11,4 +11,5 @@ import org.springframework.stereotype.Repository;
  */
 @Repository
 public interface VoucherPersistenceRepository extends JpaRepository<VoucherPersistenceEntity, Long> {
+    boolean existsByActiveRedemptionId(Long activeRedemptionId);
 }

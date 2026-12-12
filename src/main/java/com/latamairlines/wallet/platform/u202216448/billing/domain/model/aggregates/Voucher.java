@@ -106,6 +106,25 @@ public class Voucher extends AbstractDomainAggregateRoot<Voucher> {
     }
 
     /**
+     * Applies a redemption to the voucher.
+     *
+     * <p>Subtracts the redeemed amount from the balance with the immutable {@link Money#subtract(Money)} method
+     * and assigns the redemption id as the active redemption. While the voucher has an active redemption,
+     * it is not eligible for redemption and its status is UNAVAILABLE.</p>
+     *
+     * @param redemptionId The id of the redemption to apply. Cannot be null.
+     * @param redeemedAmount The redeemed amount. It must have the same currency as the balance and cannot exceed it.
+     * @throws IllegalArgumentException if the redemption id is null, the currency does not match or the amount exceeds the balance.
+     */
+    public void applyRedemption(Long redemptionId, Money redeemedAmount) {
+        if (redemptionId == null) {
+            throw new IllegalArgumentException("Redemption id cannot be null");
+        }
+        this.balance = this.balance.subtract(redeemedAmount);
+        this.activeRedemptionId = redemptionId;
+    }
+
+    /**
      * Gets the voucher status name.
      * @return The voucher status name.
      */
